@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Something About You</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    overflow:hidden;
+    background:#f7efe8;
+    color:#493630;
+    font-family:'Montserrat',sans-serif;
+}
+
+/* =================================
+   BACKGROUND
+================================= */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-10;
+    background:
+        radial-gradient(circle at 15% 15%,rgba(193,137,137,.16),transparent 30%),
+        radial-gradient(circle at 85% 85%,rgba(166,112,112,.13),transparent 32%),
+        #f7efe8;
+}
+
+.glow{
+    position:absolute;
+    width:330px;
+    height:330px;
+    border-radius:50%;
+    background:rgba(190,125,125,.12);
+    filter:blur(80px);
+    animation:glowMove 10s ease-in-out infinite alternate;
+}
+
+.glow.one{
+    top:-130px;
+    left:-120px;
+}
+
+.glow.two{
+    right:-130px;
+    bottom:-130px;
+    animation-delay:2s;
+}
+
+@keyframes glowMove{
+    from{
+        transform:translate(0,0) scale(1);
+    }
+    to{
+        transform:translate(45px,35px) scale(1.15);
+    }
+}
+
+/* =================================
+   PARTICLES
+================================= */
+
+.particle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:rgba(130,90,85,.35);
+    animation:rise linear infinite;
+}
+
+@keyframes rise{
+    0%{
+        transform:translateY(110vh) scale(.3);
+        opacity:0;
+    }
+    20%{
+        opacity:.8;
+    }
+    80%{
+        opacity:.6;
+    }
+    100%{
+        transform:translateY(-10vh) scale(1);
+        opacity:0;
+    }
+}
+
+/* =================================
+   PETALS
+================================= */
+
+.petal{
+    position:absolute;
+    top:-30px;
+    width:10px;
+    height:15px;
+    background:rgba(183,119,119,.28);
+    border-radius:80% 20% 80% 20%;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-30px) translateX(0) rotate(0);
+        opacity:0;
+    }
+
+    10%{
+        opacity:.7;
+    }
+
+    50%{
+        transform:translateY(50vh) translateX(55px) rotate(180deg);
+    }
+
+    100%{
+        transform:translateY(110vh) translateX(-45px) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* =================================
+   ENVELOPE OPENING
+================================= */
+
+#envelopeScreen{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    text-align:center;
+    transition:opacity 1s ease, visibility 1s ease;
+    z-index:30;
+}
+
+#envelopeScreen.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.envelope-content{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.for-text{
+    font-size:10px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:#9d7770;
+    margin-bottom:25px;
+    opacity:0;
+    animation:fadeUp 1s ease .3s forwards;
+}
+
+.envelope-wrap{
+    position:relative;
+    width:300px;
+    height:215px;
+    cursor:pointer;
+    perspective:1000px;
+    animation:floatEnvelope 4s ease-in-out infinite;
+}
+
+@keyframes floatEnvelope{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-9px);
+    }
+}
+
+/* envelope body */
+
+.envelope{
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:300px;
+    height:185px;
+    background:#ead6ce;
+    border-radius:4px 4px 12px 12px;
+    box-shadow:
+        0 25px 50px rgba(80,55,50,.16),
+        0 4px 8px rgba(80,55,50,.08);
+    overflow:visible;
+}
+
+/* front fold */
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:#e4c9c1;
+    clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+    z-index:5;
+    border-radius:4px 4px 12px 12px;
+}
+
+/* diagonal folds */
+
+.envelope:after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:100%;
+    background:
+        linear-gradient(145deg,transparent 49%,rgba(125,85,80,.13) 50%,transparent 51%),
+        linear-gradient(215deg,transparent 49%,rgba(125,85,80,.13) 50%,transparent 51%);
+    z-index:6;
+    border-radius:4px 4px 12px 12px;
+}
+
+/* flap */
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:300px;
+    height:125px;
+    background:#f0ddd5;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top center;
+    transition:transform 1s cubic-bezier(.2,.7,.2,1);
+    z-index:8;
+}
+
+.envelope-wrap.open .flap{
+    transform:rotateX(180deg);
+}
+
+/* letter */
+
+.letter{
+    position:absolute;
+    left:25px;
+    bottom:18px;
+    width:250px;
+    height:160px;
+    background:#fffaf5;
+    border-radius:4px;
+    box-shadow:0 8px 20px rgba(80,55,50,.12);
+    z-index:3;
+    transition:
+        transform 1.1s cubic-bezier(.2,.7,.2,1),
+        bottom 1.1s cubic-bezier(.2,.7,.2,1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.envelope-wrap.open .letter{
+    bottom:85px;
+    transform:translateY(-15px);
+}
+
+.letter-small{
+    font-family:'Cormorant Garamond',serif;
+    font-size:18px;
+    color:#9b6965;
+    font-style:italic;
+}
+
+.letter-name{
+    margin-top:8px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:35px;
+    color:#493630;
+}
+
+.seal{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#9b6965;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:19px;
+    z-index:10;
+    box-shadow:0 5px 15px rgba(100,60,55,.18);
+    transition:opacity .5s ease;
+}
+
+.envelope-wrap.open .seal{
+    opacity:0;
+}
+
+.open-hint{
+    margin-top:35px;
+    font-size:10px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:#98716b;
+    animation:pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse{
+    0%,100%{
+        opacity:.5;
+    }
+    50%{
+        opacity:1;
+    }
+}
+
+/* =================================
+   INTRO AFTER ENVELOPE
+================================= */
+
+#intro{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    text-align:center;
+    opacity:0;
+    visibility:hidden;
+    transform:scale(.97);
+    transition:opacity 1s ease,transform 1s ease,visibility 1s;
+    z-index:20;
+}
+
+#intro.show{
+    opacity:1;
+    visibility:visible;
+    transform:scale(1);
+}
+
+.intro-content{
+    max-width:620px;
+}
+
+.eyebrow{
+    font-size:10px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:#9d7770;
+    margin-bottom:25px;
+}
+
+.intro-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(55px,14vw,100px);
+    font-weight:500;
+    line-height:.9;
+    margin-bottom:30px;
+}
+
+.intro-text{
+    font-size:14px;
+    line-height:2;
+    font-weight:300;
+    color:#6b5650;
+}
+
+.english{
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;
+    font-style:italic;
+    color:#9b6965;
+}
+
+.btn{
+    margin-top:35px;
+    padding:14px 32px;
+    border:1px solid rgba(130,90,85,.35);
+    border-radius:40px;
+    background:rgba(255,255,255,.3);
+    color:#624943;
+    font-family:'Montserrat',sans-serif;
+    font-size:11px;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.4s ease;
+}
+
+.btn:hover{
+    background:#9b6965;
+    color:white;
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(120,80,75,.18);
+}
+
+/* =================================
+   STORY SCENES
+================================= */
+
+.scene{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    text-align:center;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(25px) scale(.98);
+    transition:
+        opacity .8s ease,
+        transform .8s ease,
+        visibility .8s;
+    z-index:10;
+}
+
+.scene.active{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0) scale(1);
+}
+
+.content{
+    width:100%;
+    max-width:720px;
+}
+
+.title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(48px,12vw,90px);
+    font-weight:500;
+    line-height:.9;
+    margin-bottom:30px;
+}
+
+.text{
+    max-width:570px;
+    margin:auto;
+    font-size:14px;
+    line-height:2.05;
+    font-weight:300;
+    color:#6b5650;
+}
+
+.divider{
+    width:45px;
+    height:1px;
+    background:#b78b86;
+    margin:28px auto;
+    opacity:.6;
+}
+
+/* =================================
+   CARDS
+================================= */
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:35px;
+}
+
+.card{
+    width:170px;
+    height:190px;
+    perspective:1000px;
+    cursor:pointer;
+}
+
+.card-inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.card.open .card-inner{
+    transform:rotateY(180deg);
+}
+
+.card-front,
+.card-back{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    border:1px solid rgba(130,90,85,.18);
+    border-radius:22px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(10px);
+    box-shadow:0 15px 35px rgba(100,70,65,.08);
+}
+
+.card-front span{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.card-front p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:24px;
+}
+
+.card-back{
+    transform:rotateY(180deg);
+}
+
+.card-back p{
+    font-size:12px;
+    line-height:1.8;
+    color:#6b5650;
+}
+
+/* =================================
+   FINAL
+================================= */
+
+.final-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(50px,12vw,85px);
+    font-weight:500;
+    line-height:1;
+    margin-bottom:30px;
+}
+
+.final-question{
+    margin-top:30px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:28px;
+    font-style:italic;
+    color:#9b6965;
+}
+
+.final-question small{
+    display:block;
+    margin-top:8px;
+    font-family:'Montserrat',sans-serif;
+    font-size:11px;
+    font-style:normal;
+    color:#80635e;
+}
+
+.yes-btn{
+    margin-top:35px;
+    padding:15px 34px;
+    border:none;
+    border-radius:50px;
+    background:#9b6965;
+    color:white;
+    font-family:'Montserrat',sans-serif;
+    font-size:11px;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.4s ease;
+    box-shadow:0 12px 30px rgba(120,80,75,.15);
+}
+
+.yes-btn:hover{
+    transform:translateY(-4px) scale(1.03);
+}
+
+#finalMessage{
+    display:none;
+    margin-top:30px;
+    animation:fadeUp 1s ease forwards;
+}
+
+#finalMessage p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;
+    font-style:italic;
+    color:#8f625e;
+}
+
+/* =================================
+   MUSIC
+================================= */
+
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:1px solid rgba(130,90,85,.25);
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(8px);
+    color:#79534e;
+    cursor:pointer;
+    z-index:50;
+    font-size:16px;
+}
+
+/* =================================
+   SCENE NUMBER
+================================= */
+
+.scene-number{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:9px;
+    letter-spacing:3px;
+    color:#a27a74;
+    z-index:15;
+    opacity:.7;
+    display:none;
+}
+
+/* =================================
+   GENERAL ANIMATION
+================================= */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media(max-width:600px){
+
+    .envelope-wrap{
+        transform:scale(.82);
+    }
+
+    .envelope-wrap.open{
+        transform:scale(.82);
+    }
+
+    .text{
+        font-size:13px;
+        line-height:1.9;
+    }
+
+    .english{
+        font-size:20px;
+    }
+
+    .cards{
+        gap:10px;
+    }
+
+    .card{
+        width:145px;
+        height:165px;
+    }
+
+    .card-front p{
+        font-size:21px;
+    }
+
+    .card-back p{
+        font-size:11px;
+    }
+}
+
+@media(max-width:390px){
+
+    .envelope-wrap{
+        transform:scale(.72);
+    }
+
+    .envelope-wrap.open{
+        transform:scale(.72);
+    }
+
+    .card{
+        width:130px;
+        height:155px;
+    }
+
+    .cards{
+        gap:8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     BACKGROUND
+================================= -->
+
+<div class="background">
+
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+
+    <span class="particle" style="left:5%;animation-duration:10s;"></span>
+    <span class="particle" style="left:13%;animation-duration:13s;animation-delay:2s;"></span>
+    <span class="particle" style="left:24%;animation-duration:11s;animation-delay:4s;"></span>
+    <span class="particle" style="left:37%;animation-duration:14s;animation-delay:1s;"></span>
+    <span class="particle" style="left:49%;animation-duration:12s;animation-delay:3s;"></span>
+    <span class="particle" style="left:62%;animation-duration:15s;animation-delay:5s;"></span>
+    <span class="particle" style="left:76%;animation-duration:10s;animation-delay:2s;"></span>
+    <span class="particle" style="left:89%;animation-duration:13s;animation-delay:1s;"></span>
+
+    <span class="petal" style="left:8%;animation-duration:12s;"></span>
+    <span class="petal" style="left:22%;animation-duration:15s;animation-delay:3s;"></span>
+    <span class="petal" style="left:38%;animation-duration:13s;animation-delay:6s;"></span>
+    <span class="petal" style="left:55%;animation-duration:16s;animation-delay:2s;"></span>
+    <span class="petal" style="left:72%;animation-duration:14s;animation-delay:5s;"></span>
+    <span class="petal" style="left:88%;animation-duration:17s;animation-delay:1s;"></span>
+
+</div>
+
+
+<!-- =================================
+     ENVELOPE
+================================= -->
+
+<section id="envelopeScreen">
+
+    <div class="envelope-content">
+
+        <div class="for-text">
+            a little something for
+        </div>
+
+        <div class="envelope-wrap" id="envelope" onclick="openEnvelope()">
+
+            <div class="letter">
+
+                <div class="letter-small">
+                    for
+                </div>
+
+                <div class="letter-name">
+                    Almira
+                </div>
+
+            </div>
+
+            <div class="envelope">
+
+                <div class="flap"></div>
+
+                <div class="seal">
+                    A
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="open-hint">
+            tap the envelope
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     INTRO
+================================= -->
+
+<section id="intro">
+
+    <div class="intro-content">
+
+        <div class="eyebrow">
+            something about you
+        </div>
+
+        <h1 class="intro-title">
+            hai, Almira.
+        </h1>
+
+        <p class="intro-text">
+
+            aku nggak bikin ini buat bikin kamu merasa
+            harus melakukan sesuatu.
+
+            <br><br>
+
+            <span class="english">
+                I just want to be honest, just this once.
+            </span>
+
+            <br><br>
+
+            mungkin ini sedikit random,
+            apalagi kita juga nggak terlalu sering ngobrol.
+
+            <br>
+
+            but somehow, there’s something about you
+            that made me want to say this.
+
+            <br><br>
+
+            jadi sebelum kamu lanjut,
+            nggak perlu mikirin harus jawab apa.
+
+            <br>
+
+            <span class="english">
+                just read it until the end.
+            </span>
+
+        </p>
+
+        <button class="btn" onclick="startStory()">
+            OPEN MY STORY
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     SCENE 2
+================================= -->
+
+<section class="scene" id="scene2">
+
+    <div class="content">
+
+        <div class="eyebrow">
+            the beginning
+        </div>
+
+        <h2 class="title">
+            it started simply.
+        </h2>
+
+        <p class="text">
+
+            awalnya, kamu cuma seseorang
+            yang aku lihat di sekolah.
+
+            <br><br>
+
+            nggak ada alasan khusus,
+            nggak ada momen besar.
+
+            <br><br>
+
+            tapi entah sejak kapan,
+            setiap kali aku melihat kamu,
+            ada sesuatu yang terasa berbeda.
+
+            <br><br>
+
+            <span class="english">
+                maybe it was just curiosity at first.
+            </span>
+
+            <br>
+
+            <span class="english">
+                mungkin awalnya cuma rasa penasaran.
+            </span>
+
+            <br><br>
+
+            tapi dari rasa penasaran itu,
+            muncul satu keinginan sederhana:
+
+            <br><br>
+
+            <b>aku ingin mengenal kamu lebih jauh.</b>
+
+        </p>
+
+        <button class="btn" onclick="nextScene()">
+            KEEP GOING
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     SCENE 3
+================================= -->
+
+<section class="scene" id="scene3">
+
+    <div class="content">
+
+        <div class="eyebrow">
+            things I noticed about you
+        </div>
+
+        <h2 class="title">
+            three little things.
+        </h2>
+
+        <p class="text">
+
+            sebenarnya ada banyak hal
+            yang aku suka dari kamu.
+
+            <br><br>
+
+            tapi kalau harus memilih beberapa...
+
+            <br>
+
+            mungkin tiga ini yang paling sering aku perhatikan.
+
+        </p>
+
+        <div class="cards">
+
+            <div class="card" onclick="openCard(this)">
+                <div class="card-inner">
+
+                    <div class="card-front">
+                        <span>🌙</span>
+                        <p>kalem</p>
+                    </div>
+
+                    <div class="card-back">
+                        <p>
+                            ada sesuatu dari cara kamu membawa diri
+                            yang terasa tenang dan nyaman.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="card" onclick="openCard(this)">
+                <div class="card-inner">
+
+                    <div class="card-front">
+                        <span>🌷</span>
+                        <p>manis</p>
+                    </div>
+
+                    <div class="card-back">
+                        <p>
+                            bukan cuma tentang senyum,
+                            tapi tentang cara kamu membuat sesuatu
+                            terasa sederhana dan menyenangkan.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="card" onclick="openCard(this)">
+                <div class="card-inner">
+
+                    <div class="card-front">
+                        <span>✨</span>
+                        <p>lucu</p>
+                    </div>
+
+                    <div class="card-back">
+                        <p>
+                            ada sisi kamu yang kadang
+                            tanpa sadar bikin aku tersenyum sendiri.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="nextScene()">
+            THERE'S MORE
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     SCENE 4
+================================= -->
+
+<section class="scene" id="scene4">
+
+    <div class="content">
+
+        <div class="eyebrow">
+            things I never said
+        </div>
+
+        <h2 class="title">
+            if you only knew.
+        </h2>
+
+        <p class="text">
+
+            yang sebenarnya aku rasain itu campur aduk.
+
+            <br><br>
+
+            aku pengen banget ngobrol sama kamu.
+            pengen lebih dekat,
+            pengen bisa kenal kamu lebih jauh.
+
+            <br><br>
+
+            tapi setiap kali ada kesempatan
+            buat mulai ngobrol,
+            rasa malu dan takut salah ngomong
+            selalu datang duluan.
+
+            <br><br>
+
+            akhirnya aku cuma diam.
+
+            <br><br>
+
+            kadang setelah kesempatan itu lewat,
+            aku malah kepikiran sendiri,
+
+            <br>
+
+            <span class="english">
+                “kenapa tadi aku nggak ngobrol aja?”
+            </span>
+
+            <br><br>
+
+            there were so many times when I wanted to say something,
+            but somehow, I just couldn't.
+
+            <br><br>
+
+            <span class="english">
+                ada begitu banyak hal yang ingin aku katakan,
+                tapi entah kenapa aku selalu nggak bisa.
+            </span>
+
+        </p>
+
+        <button class="btn" onclick="nextScene()">
+            CONTINUE
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     SCENE 5
+================================= -->
+
+<section class="scene" id="scene5">
+
+    <div class="content">
+
+        <div class="eyebrow">
+            maybe we could start here
+        </div>
+
+        <h2 class="title">
+            something simple.
+        </h2>
+
+        <p class="text">
+
+            mungkin selama ini aku terlalu sibuk
+            memikirkan bagaimana harus memulai,
+            sampai lupa kalau sebenarnya
+            aku cuma ingin mengenal kamu.
+
+            <br><br>
+
+            bukan cuma sekadar tahu nama,
+            bukan cuma sekadar melihat kamu di sekolah,
+            tapi benar-benar tahu tentang kamu.
+
+            <br><br>
+
+            hal-hal kecil yang kamu suka,
+            cerita-cerita yang mungkin belum pernah kamu ceritakan,
+            dan sisi kamu yang belum pernah aku kenal.
+
+            <br><br>
+
+            <span class="english">
+                I don't want to rush anything.
+            </span>
+
+            <br>
+
+            <span class="english">
+                aku nggak ingin terburu-buru.
+            </span>
+
+            <br><br>
+
+            aku cuma ingin satu kesempatan kecil
+            untuk bisa lebih dekat dengan kamu.
+
+            <br><br>
+
+            <span class="english">
+                maybe we could start with something simple.
+            </span>
+
+            <br><br>
+
+            dengan ngobrol.
+
+        </p>
+
+        <button class="btn" onclick="nextScene()">
+            ONE MORE THING
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     SCENE 6
+================================= -->
+
+<section class="scene" id="scene6">
+
+    <div class="content">
+
+        <div class="eyebrow">
+            before I say it
+        </div>
+
+        <h2 class="title">
+            why now?
+        </h2>
+
+        <p class="text">
+
+            mungkin aku bisa saja terus diam.
+
+            <br><br>
+
+            terus melihat kamu dari jauh,
+            terus menyimpan semuanya sendiri,
+            dan terus berpikir tentang
+            “bagaimana kalau...?”
+
+            <br><br>
+
+            tapi aku sadar,
+            kalau aku terus diam,
+            aku mungkin akan terus penasaran.
+
+            <br><br>
+
+            jadi kali ini aku memilih untuk jujur.
+
+            <br><br>
+
+            <span class="english">
+                I don't know what happens after this,
+                but at least you'll know.
+            </span>
+
+            <br><br>
+
+            <span class="english">
+                aku nggak tahu apa yang akan terjadi setelah ini,
+                tapi setidaknya kamu akan tahu.
+            </span>
+
+        </p>
+
+        <button class="btn" onclick="nextScene()">
+            ONE LAST THING
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     SCENE 7
+================================= -->
+
+<section class="scene" id="scene7">
+
+    <div class="content">
+
+        <div class="eyebrow">
+            something I wanted to tell you
+        </div>
+
+        <h2 class="final-title">
+            Almira,
+        </h2>
+
+        <p class="text">
+
+            <span class="english">
+                I like you.
+            </span>
+
+            <br><br>
+
+            bukan karena satu hal tertentu,
+            tapi karena somehow,
+            everything about you feels different to me.
+
+            <br><br>
+
+            aku nggak minta kamu jawab sekarang.
+
+            <br><br>
+
+            aku cuma berharap suatu hari nanti,
+            kamu akan memberitahuku
+            kalau kamu juga merasakan hal yang sama.
+
+        </p>
+
+        <div class="final-question">
+
+            would you like to know me too?
+
+            <small>
+                apa kamu juga mau mengenalku?
+            </small>
+
+        </div>
+
+        <button class="yes-btn" onclick="sayYes()">
+            YES, I'D LIKE THAT
+        </button>
+
+        <div id="finalMessage">
+
+            <p>
+                then maybe...
+                <br>
+                we can start from something simple. 🤍
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="scene-number" id="sceneNumber">
+    01 / 07
+</div>
+
+
+<!-- =================================
+     MUSIC
+================================= -->
+
+<audio id="music" loop></audio>
+
+<button class="music-btn" onclick="toggleMusic()">
+    ♫
+</button>
+
+
+<script>
+
+/* =================================
+   ENVELOPE
+================================= */
+
+let envelopeOpened = false;
+
+function openEnvelope(){
+
+    if(envelopeOpened) return;
+
+    envelopeOpened = true;
+
+    const envelope =
+        document.getElementById("envelope");
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+
+        document
+            .getElementById("envelopeScreen")
+            .classList.add("hide");
+
+        document
+            .getElementById("intro")
+            .classList.add("show");
+
+    },1800);
+}
+
+
+/* =================================
+   STORY
+================================= */
+
+let currentScene = 1;
+
+function startStory(){
+
+    document
+        .getElementById("intro")
+        .classList.remove("show");
+
+    setTimeout(() => {
+
+        document
+            .getElementById("scene2")
+            .classList.add("active");
+
+        document
+            .getElementById("sceneNumber")
+            .style.display = "block";
+
+        currentScene = 2;
+
+        updateNumber();
+
+    },500);
+}
+
+
+function nextScene(){
+
+    if(currentScene >= 7) return;
+
+    const oldScene =
+        document.getElementById(
+            "scene" + currentScene
+        );
+
+    currentScene++;
+
+    const newScene =
+        document.getElementById(
+            "scene" + currentScene
+        );
+
+    oldScene.classList.remove("active");
+
+    setTimeout(() => {
+        newScene.classList.add("active");
+    },250);
+
+    updateNumber();
+}
+
+
+function updateNumber(){
+
+    document.getElementById("sceneNumber")
+        .innerText =
+        String(currentScene).padStart(2,"0")
+        + " / 07";
+}
+
+
+/* =================================
+   CARDS
+================================= */
+
+function openCard(card){
+
+    card.classList.toggle("open");
+
+}
+
+
+/* =================================
+   MUSIC
+================================= */
+
+const music =
+    document.getElementById("music");
+
+let playing = false;
+
+function toggleMusic(){
+
+    if(!music.src){
+
+        alert(
+            "Nanti kita sambungkan musiknya di sini 🎵"
+        );
+
+        return;
+    }
+
+    if(playing){
+
+        music.pause();
+        playing = false;
+
+    }else{
+
+        music.play();
+        playing = true;
+
+    }
+}
+
+
+/* =================================
+   YES BUTTON
+================================= */
+
+function sayYes(){
+
+    const message =
+        document.getElementById("finalMessage");
+
+    message.style.display = "block";
+
+    createHeartExplosion();
+}
+
+
+/* =================================
+   FINAL HEART EFFECT
+================================= */
+
+function createHeartExplosion(){
+
+    const symbols = [
+        "♡",
+        "♥",
+        "✦",
+        "✧",
+        "♡",
+        "♥"
+    ];
+
+    for(let i = 0; i < 35; i++){
+
+        const item =
+            document.createElement("span");
+
+        item.innerText =
+            symbols[
+                Math.floor(
+                    Math.random() *
+                    symbols.length
+                )
+            ];
+
+        item.style.position = "fixed";
+        item.style.left = "50%";
+        item.style.top = "55%";
+        item.style.zIndex = "100";
+        item.style.pointerEvents = "none";
+        item.style.fontSize =
+            (12 + Math.random() * 18)
+            + "px";
+
+        item.style.color = "#9b6965";
+
+        document.body.appendChild(item);
+
+        const x =
+            (Math.random() - .5) * 550;
+
+        const y =
+            (Math.random() - .5) * 550;
+
+        item.animate(
+
+            [
+                {
+                    transform:
+                        "translate(-50%,-50%) scale(.5)",
+                    opacity:1
+                },
+
+                {
+                    transform:
+                        `translate(
+                            calc(-50% + ${x}px),
+                            calc(-50% + ${y}px)
+                        ) scale(1.4)`,
+                    opacity:0
+                }
+            ],
+
+            {
+                duration:
+                    1300 + Math.random() * 1000,
+
+                easing:
+                    "cubic-bezier(.2,.7,.2,1)"
+            }
+
+        );
+
+        setTimeout(() => {
+            item.remove();
+        },2400);
+    }
+}
+
+</script>
+
+</body>
+</html>
